@@ -86,6 +86,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 <!-- TOP BAR: identitas · status koneksi · waktu · tema · pasang aplikasi -->
 <div class="appbar" id="appbar">
   <div class="appbar-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="side" title="Menu"><span class="mb-ln" aria-hidden="true"></span></button>
     <a class="brand" href="#top" aria-label="UangRitase — kembali ke atas">
       <span class="brand-mark" aria-hidden="true">UR</span>
       <span class="brand-txt"><h1>UangRitase</h1><span>Harga ritase pabrik AQUA &amp; VIT · Depo Parung</span></span>
@@ -100,14 +101,21 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 </div>
 
 <!-- SIDEBAR (komputer / layar lebar) -->
+<div class="side-scrim" id="sideScrim" aria-hidden="true"></div>
 <aside class="side" id="side" aria-label="Menu utama">
+  <div>
+  <span class="side-cap">Menu</span>
   <nav class="side-nav">
     <a href="#top" data-nav="top" title="Beranda" class="on"><svg class="sv"><use href="#i-home"/></svg><span>Beranda</span></a>
     <a href="#ritaseSection" data-nav="ritase" title="Harga Ritase"><svg class="sv"><use href="#i-route"/></svg><span>Harga Ritase</span></a>
     <a href="#dataSection" data-nav="data" title="Data Referensi"><svg class="sv"><use href="#i-layers"/></svg><span>Data Referensi</span></a>
     <a href="#kas" data-nav="kas" title="Breakdown Online"><svg class="sv"><use href="#i-kas"/></svg><span>Breakdown Online</span></a>
     <a href="#kas" data-nav="rekap" title="Rekap &amp; Riwayat"><svg class="sv"><use href="#i-chart"/></svg><span>Rekap &amp; Riwayat</span></a>
+    <div class="side-sep" role="separator"></div>
+    <a href="https://docs.google.com/spreadsheets/d/1PUt8ki9BXIfZfuwZp3SBa4uOmAvvppvezO8ToetUpT4/htmlview" target="_blank" rel="noopener" data-ext="1"><svg class="sv"><use href="#i-sheet"/></svg><span>Google Sheet</span><svg class="sv side-ext"><use href="#i-arrow"/></svg></a>
+    <a href="#" class="js-install" data-ext="1" id="sideInstall"><svg class="sv"><use href="#i-install"/></svg><span>Pasang Aplikasi</span></a>
   </nav>
+  </div>
   <div class="side-foot">
     <button class="side-admin" id="sideAdmin" type="button"><svg class="sv"><use href="#i-lock"/></svg><span>Mode Admin</span></button>
     <small>UangRitase V39 · Premium UI</small>
@@ -126,9 +134,9 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
   </div>
 
   <div class="stats" aria-label="Ringkasan jumlah rute">
-    <div class="stat st-all"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-route"/></svg></span><b id="stTotal">0</b><span class="st-lb">Total rute</span></div>
-    <div class="stat st-aqua"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stAqua">0</b><span class="st-lb">Rute AQUA</span></div>
-    <div class="stat st-vit"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stVit">0</b><span class="st-lb">Rute VIT</span></div>
+    <div class="stat st-all"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-route"/></svg></span><b id="stTotal">0</b><span class="st-lb">Total rute</span><small class="st-pct" id="stPctAll">AQUA + VIT</small><span class="st-bar st-bar2" aria-hidden="true"><i class="b-aqua" id="sbA"></i><i class="b-vit" id="sbV"></i></span></div>
+    <div class="stat st-aqua"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stAqua">0</b><span class="st-lb">Rute AQUA</span><small class="st-pct" id="stPctA"></small><span class="st-bar" aria-hidden="true"><i id="sbA1"></i></span></div>
+    <div class="stat st-vit"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stVit">0</b><span class="st-lb">Rute VIT</span><small class="st-pct" id="stPctV"></small><span class="st-bar" aria-hidden="true"><i id="sbV1"></i></span></div>
   </div>
 
   <div class="qa">
@@ -738,6 +746,34 @@ window.addEventListener("pwa-offline-ready", function (e) {
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(spy); } }, { passive: true });
   spy();
+  /* hamburger: buka/tutup drawer menu (komputer) */
+  var mb = $("menuBtn"), root = document.documentElement;
+  function menu(open) {
+    if (open) root.className += " menu-open"; else root.className = root.className.replace(/\s*\bmenu-open\b/g, "");
+    if (mb) { mb.setAttribute("aria-expanded", open ? "true" : "false"); mb.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu"); }
+  }
+  function isOpen() { return /\bmenu-open\b/.test(root.className); }
+  if (mb) mb.addEventListener("click", function () { menu(!isOpen()); });
+  var sc = $("sideScrim"); if (sc) sc.addEventListener("click", function () { menu(false); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.keyCode === 27) && isOpen()) { menu(false); if (mb) mb.focus(); } });
+  if (side) side.addEventListener("click", function (e) {
+    var el = e.target; while (el && el !== side && el.tagName !== "A" && el.tagName !== "BUTTON") el = el.parentNode;
+    if (el && el !== side) { if (el.id === "sideInstall") e.preventDefault(); setTimeout(function () { menu(false); }, 0); }
+  });
+  window.addEventListener("resize", function () { if (window.innerWidth < 1000 && isOpen()) menu(false); });
+  /* proporsi AQUA / VIT pada kartu ringkasan */
+  function num(id) { var e = $(id); return e ? parseInt((e.textContent || "0").replace(/\D/g, ""), 10) || 0 : 0; }
+  function pct() {
+    var t = num("stTotal"), a = num("stAqua"), v = num("stVit"), pa = t ? Math.round(a * 100 / t) : 0, pv = t ? 100 - pa : 0;
+    if (!t) { pa = 0; pv = 0; }
+    function w(id, x) { var e = $(id); if (e) e.style.width = x + "%"; }
+    function tx(id, x) { var e = $(id); if (e) e.textContent = x; }
+    w("sbA", pa); w("sbV", pv); w("sbA1", pa); w("sbV1", pv);
+    tx("stPctA", t ? pa + "% dari total" : ""); tx("stPctV", t ? pv + "% dari total" : "");
+  }
+  var stt = $("stTotal");
+  if (stt && window.MutationObserver) { var mo2 = new MutationObserver(pct); ["stTotal", "stAqua", "stVit"].forEach(function (id) { var e = $(id); if (e) mo2.observe(e, { childList: true, characterData: true, subtree: true }); }); }
+  pct();
   /* pintasan: tampilkan tanggal aktif Breakdown Online */
   var host = $("kasApp"), pk = $("kpDate");
   function peek() {

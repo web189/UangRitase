@@ -16,3 +16,16 @@ ticker berjalan, peta rute animasi, grid latar, logo AQUA/VIT di tombol Google S
 - Statistik, tombol aksi, kartu ritase dipadatkan; kontrol admin tampil sebagai tombol administratif.
 - Dock HP 56px dengan indikator aktif berupa garis kecil, memakai safe area, ruang bawah konten otomatis.
 - Mode gelap: permukaan navy bertingkat, garis pembatas lebih redup. Mode terang: bayangan nyaris datar, kartu tidak mengambang.
+
+## Revisi PC (hamburger + dasbor lebar)
+- Tombol hamburger di top bar membuka drawer menu (tertutup secara bawaan; tutup dengan klik di luar, Esc, atau memilih menu). Dasbor memakai lebar penuh (maks 1560px, 1680px di layar besar).
+- Drawer berisi Beranda, Harga Ritase, Data Referensi, Breakdown Online, Rekap & Riwayat, Google Sheet, Pasang Aplikasi, Mode Admin.
+- Dasbor PC (>=1280px): judul + tombol aksi + kontrol admin dalam satu baris; kartu statistik dengan batang proporsi AQUA/VIT.
+- Breakdown Online: status, tab, dan tombol operasional dalam satu baris; kolom ringkasan 400px dan bisa digulir sendiri sehingga "Fisik uang" dan "Selisih" selalu terjangkau di layar pendek.
+- Latar dengan dua sorot warna statis dan garis aksen tipis di top bar (dimatikan pada mode lite).
+
+## Revisi: tombol "Salin teks" -> "Unduh file Excel" (Breakdown Online)
+- Tombol (id `ksCopy`) kini berlabel "Unduh file Excel" dengan ikon file; fungsi `copyReport` diganti `downloadExcel`.
+- File .xlsx dibuat langsung di browser (tanpa pustaka, tetap jalan offline, aman Chrome 109/Windows 7): Kas-Ritase-<tanggal>.xlsx.
+- Isi: judul + periode, tabel No | Tanggal | Nama | No PO | Jumlah (Rp), baris selang-seling, header biru, border, format ribuan, baris beku + filter, TOTAL (rumus SUM), lalu ringkasan Uang diterima / Total diserahkan / Sisa uang / Fisik / Selisih (rumus). Siap cetak A4.
+- File berubah: kas.js, sw.js (VERSION v39-excel-export).
