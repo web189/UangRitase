@@ -8,12 +8,12 @@
    • Firebase / situs lain TIDAK disentuh (data tetap langsung ke server).
    ES5 — aman untuk Chrome 109 / Windows 7.
    ========================================================================== */
-var VERSION = "v38-tampilan-pc";
+var VERSION = "v39-dashboard-modern";
 var APP = "uangritase";
 var SHELL = APP + "-shell-" + VERSION;
 var MEDIA = APP + "-media-v1";
 var TIMEOUT = 3500;
-var CORE = ["./index.html","./app.css","./app.js","./kas.js","./kas.css","./favicon.png","./fonts/dm-sans-latin-wght-normal.woff2","./fonts/fa-brands.woff2","./fonts/fa-solid.woff2","./fonts/sora-latin-wght-normal.woff2","./img/icon-192-v3.png","./img/logo1.png","./img/logo2.png","./manifest.json","./ur.js","./vendor/fb-auth.js","./vendor/fb-core.js","./vendor/fb-db.js"];          /* wajib ada, kalau gagal pembaruan dibatalkan (versi lama tetap utuh) */
+var CORE = ["./index.html","./app.css","./app.js","./kas.js","./kas.css","./v39.css","./favicon.png","./fonts/dm-sans-latin-wght-normal.woff2","./fonts/fa-brands.woff2","./fonts/fa-solid.woff2","./fonts/sora-latin-wght-normal.woff2","./img/icon-192-v3.png","./img/logo1.png","./img/logo2.png","./manifest.json","./ur.js","./vendor/fb-auth.js","./vendor/fb-core.js","./vendor/fb-db.js"];          /* wajib ada, kalau gagal pembaruan dibatalkan (versi lama tetap utuh) */
 var OPTIONAL = ["./img/apple-touch-icon-v3.png","./img/icon-512-v3.png","./img/icon-192-maskable-v3.png","./img/icon-512-maskable-v3.png"];  /* dicoba, boleh gagal */
 var LATER = [];        /* diunduh pelan-pelan setelah halaman jalan */
 var BYPASS = [];      /* bagian situs lain di bawah folder yang sama */
@@ -88,9 +88,9 @@ function isBypass(url) { for (var i = 0; i < BYPASS.length; i++) if (url.pathnam
 
 function offlinePage() {
   return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline</title>' +
-    '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#030a17;color:#eaf3ff;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px">' +
+    '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1526;color:#eaf3ff;font-family:Segoe UI,Arial,sans-serif;text-align:center;padding:24px">' +
     '<div><h2 style="margin:0 0 8px">Sedang offline</h2><p style="margin:0 0 18px;opacity:.75">Halaman ini belum tersimpan. Buka sekali saat online, setelah itu bisa dibuka tanpa internet.</p>' +
-    '<button onclick="location.reload()" style="padding:11px 24px;border:0;border-radius:12px;background:#0a84c6;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Coba lagi</button></div>',
+    '<button onclick="location.reload()" style="padding:11px 24px;border:0;border-radius:12px;background:#2f6fed;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Coba lagi</button></div>',
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 

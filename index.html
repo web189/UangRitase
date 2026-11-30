@@ -46,7 +46,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 <meta name="author" content="UangRitase">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="favicon.png">
-<meta name="theme-color" content="#030a17" id="metaTheme">
+<meta name="theme-color" content="#0b1526" id="metaTheme">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192-v3.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon-v3.png">
@@ -58,6 +58,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dm-sans-latin-wght-normal.woff2">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="kas.css">
+<link rel="stylesheet" href="v39.css">
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -69,17 +70,28 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 1 1 9.4 4a7 7 0 0 0 10.6 10.6z"/></symbol>
   <symbol id="i-kas" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12.5" rx="2.6"/><circle cx="12" cy="12.25" r="2.8"/><path d="M7 9.2v.1M17 15.3v.1"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 18h6.3a3.5 3.5 0 0 0 0-7H9.5a3.5 3.5 0 0 1 0-7h6.3"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 4 5.6 7 5.6 10.2a5.6 5.6 0 0 1-11.2 0C6.4 10.2 8.8 7.2 12 3.2z"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.8 12h5M9.8 15.5h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8.5 16v-5M12.5 16V8M16.5 16v-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.8 13.4H11L10 21.5l8.2-10.9H12z"/></symbol>
 </defs></svg>
 <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
 <div class="bg-static" aria-hidden="true"></div>
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- APP BAR: status koneksi · jam · tema · pasang aplikasi -->
+<!-- TOP BAR: identitas · status koneksi · waktu · tema · pasang aplikasi -->
 <div class="appbar" id="appbar">
   <div class="appbar-in">
-    <div class="conn is-sync" id="connChip" role="status" aria-live="polite"><span class="conn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="b1" d="M5 19v-3"/><path class="b2" d="M10 19v-6"/><path class="b3" d="M15 19V9"/><path class="b4" d="M20 19V5"/><circle class="of" cx="12" cy="12" r="7.5"/><path class="sl" d="M6.7 6.7l10.6 10.6"/></svg></span><span id="connTxt">Menyambung…</span><small class="conn-sub" id="syncTime"></small></div>
+    <a class="brand" href="#top" aria-label="UangRitase — kembali ke atas">
+      <span class="brand-mark" aria-hidden="true">UR</span>
+      <span class="brand-txt"><h1>UangRitase</h1><span>Harga ritase pabrik AQUA &amp; VIT · Depo Parung</span></span>
+    </a>
     <span class="appbar-sp"></span>
+    <div class="conn is-sync" id="connChip" role="status" aria-live="polite"><span class="conn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="b1" d="M5 19v-3"/><path class="b2" d="M10 19v-6"/><path class="b3" d="M15 19V9"/><path class="b4" d="M20 19V5"/><circle class="of" cx="12" cy="12" r="7.5"/><path class="sl" d="M6.7 6.7l10.6 10.6"/></svg></span><span id="connTxt">Menyambung…</span><small class="conn-sub" id="syncTime"></small></div>
     <div class="datetime-pill" id="datetime"></div>
     <button class="appbar-btn theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode terang / gelap" title="Ganti mode terang / gelap"><svg class="sv ic-sun"><use href="#i-sun"/></svg><svg class="sv ic-moon"><use href="#i-moon"/></svg></button>
     <button class="appbar-btn pwa-bar-btn js-install" id="pwaBarBtn" type="button" aria-label="Pasang aplikasi UangRitase" title="Pasang aplikasi (bisa offline)"><svg class="sv"><use href="#i-install"/></svg><span class="bar-lab">Pasang Aplikasi</span></button>
@@ -87,70 +99,73 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
   <div class="netbar" id="netBar" role="status" aria-live="polite" hidden><span class="nb-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="b1" d="M5 19v-3"/><path class="b2" d="M10 19v-6"/><path class="b3" d="M15 19V9"/><path class="b4" d="M20 19V5"/><circle class="of" cx="12" cy="12" r="7.5"/><path class="sl" d="M6.7 6.7l10.6 10.6"/></svg></span><span class="nb-tx"><b id="nbT"></b><small id="nbS"></small></span></div>
 </div>
 
-<!-- HEADER -->
-<header class="header">
-  <span class="hud-deco" aria-hidden="true"><svg class="route-map" viewBox="0 0 520 280" focusable="false"><g class="rm-l-g"><path class="rm-l" d="M330 150Q200 80 52 62"/><path class="rm-l" d="M330 150Q220 120 40 150"/><path class="rm-l" d="M330 150Q220 230 96 236"/><path class="rm-l" d="M330 150Q300 70 236 30"/><path class="rm-l rm-v" d="M330 150Q400 60 452 42"/><path class="rm-l rm-v" d="M330 150Q430 130 490 146"/><path class="rm-l rm-v" d="M330 150Q400 220 440 246"/><path class="rm-l" d="M330 150Q320 210 296 262"/></g><circle class="rm-r" cx="330" cy="150" r="38"/><circle class="rm-r" cx="330" cy="150" r="20"/><g><circle class="rm-n" cx="52" cy="62" r="5"/><circle class="rm-n" cx="40" cy="150" r="5"/><circle class="rm-n" cx="96" cy="236" r="5"/><circle class="rm-n" cx="236" cy="30" r="5"/><circle class="rm-n rm-v" cx="452" cy="42" r="5"/><circle class="rm-n rm-v" cx="490" cy="146" r="5"/><circle class="rm-n rm-v" cx="440" cy="246" r="5"/><circle class="rm-n" cx="296" cy="262" r="5"/></g><circle class="rm-h" cx="330" cy="150" r="7"/><text class="rm-t" x="330" y="196" text-anchor="middle">PRG</text></svg></span>
-  <div class="header-top">
-    <div class="header-badge"><span class="pulse-dot"></span><span>LIVE UPDATE</span></div>
+<!-- SIDEBAR (komputer / layar lebar) -->
+<aside class="side" id="side" aria-label="Menu utama">
+  <nav class="side-nav">
+    <a href="#top" data-nav="top" title="Beranda" class="on"><svg class="sv"><use href="#i-home"/></svg><span>Beranda</span></a>
+    <a href="#ritaseSection" data-nav="ritase" title="Harga Ritase"><svg class="sv"><use href="#i-route"/></svg><span>Harga Ritase</span></a>
+    <a href="#dataSection" data-nav="data" title="Data Referensi"><svg class="sv"><use href="#i-layers"/></svg><span>Data Referensi</span></a>
+    <a href="#kas" data-nav="kas" title="Breakdown Online"><svg class="sv"><use href="#i-kas"/></svg><span>Breakdown Online</span></a>
+    <a href="#kas" data-nav="rekap" title="Rekap &amp; Riwayat"><svg class="sv"><use href="#i-chart"/></svg><span>Rekap &amp; Riwayat</span></a>
+  </nav>
+  <div class="side-foot">
+    <button class="side-admin" id="sideAdmin" type="button"><svg class="sv"><use href="#i-lock"/></svg><span>Mode Admin</span></button>
+    <small>UangRitase V39 · Premium UI</small>
+  </div>
+</aside>
+
+<!-- DASHBOARD UTAMA: ringkasan rute + akses cepat -->
+<header class="dash" id="beranda">
+  <div class="dash-top">
+    <div class="dash-ttl"><h2>Ringkasan Operasional</h2><p>Rp Ritase · Kd Pabrik · Kd Sales/Produk · Depo Parung</p></div>
     <div class="admin-pill" id="adminPill">
       <button class="icon-btn admin-btn" id="adminBtn" type="button" title="Admin Login" aria-label="Login admin: Rubah, Edit, Hapus"><i class="fas fa-lock"></i></button>
       <div class="admin-info"><span class="sess-top"><b>SESI ADMIN</b><em class="sess-sec" id="sessSec">00:30.0</em></span><span class="admin-caption" id="adminCaption">Rubah/Edit/Hapus</span><span class="sess-bar" id="sessBar"><i></i></span></div>
       <button class="icon-btn hist-btn" id="histBtn" type="button" title="Histori Perubahan" style="display:none"><i class="fas fa-clock-rotate-left"></i></button>
     </div>
   </div>
-  <div class="brand"><div class="brand-mark">UR</div><div class="brand-txt"><h1>UangRitase</h1><span>Harga ritase pabrik AQUA &amp; VIT · Depo Parung</span></div></div>
-  <div class="hud-stats" aria-label="Ringkasan jumlah rute">
-    <div class="hs hs-all"><b id="stTotal">0</b><span>Total rute</span></div>
-    <div class="hs hs-aqua"><b id="stAqua">0</b><span>Rute AQUA</span></div>
-    <div class="hs hs-vit"><b id="stVit">0</b><span>Rute VIT</span></div>
+
+  <div class="stats" aria-label="Ringkasan jumlah rute">
+    <div class="stat st-all"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-route"/></svg></span><b id="stTotal">0</b><span class="st-lb">Total rute</span></div>
+    <div class="stat st-aqua"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stAqua">0</b><span class="st-lb">Rute AQUA</span></div>
+    <div class="stat st-vit"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stVit">0</b><span class="st-lb">Rute VIT</span></div>
   </div>
-  <p class="header-sub header-tagline"><span class="tg-hl">Rp Ritase</span><i class="tg-sep">-</i><span>Kd Pabrik</span><i class="tg-sep">-</i><span>Kd Sales/Produk</span><i class="tg-sep">-</i><span>Depo Parung</span></p>
-  <div class="header-actions">
-    <a class="action-card kas-link" href="#kas" aria-label="Buka BREAKDOWN Online">
-      <span class="kas-link-ic"><svg class="sv"><use href="#i-kas"/></svg></span>
-      <span class="kas-link-tx"><strong>BREAKDOWN Online</strong><small>Input uang driver &amp; rekap per tanggal</small></span>
+
+  <div class="qa">
+    <a class="qa-btn qa-kas" href="#kas" aria-label="Buka BREAKDOWN Online">
+      <span class="qa-ic"><svg class="sv"><use href="#i-kas"/></svg></span>
+      <span class="qa-tx"><strong>Breakdown Online</strong><small>Input uang driver &amp; rekap per tanggal</small></span>
     </a>
-    <button class="action-card pwa-install-btn js-install" id="pwaInstallBtn" type="button" aria-label="Pasang aplikasi UangRitase ke layar utama">
-      <span class="pwa-ic"><svg class="sv"><use href="#i-install"/></svg><i class="pwa-ping"></i></span>
-      <span class="pwa-txt"><strong>Pasang Aplikasi</strong><small>Gratis · Bisa offline · Update otomatis</small></span>
-      <span class="pwa-go"><svg class="sv"><use href="#i-down"/></svg></span>
+    <button class="qa-btn qa-pwa js-install" id="pwaInstallBtn" type="button" aria-label="Pasang aplikasi UangRitase ke layar utama">
+      <span class="qa-ic"><svg class="sv"><use href="#i-install"/></svg></span>
+      <span class="qa-tx"><strong>Pasang Aplikasi</strong><small>Gratis · Bisa offline · Update otomatis</small></span>
     </button>
-    <a class="action-card sheet-link" href="https://docs.google.com/spreadsheets/d/1PUt8ki9BXIfZfuwZp3SBa4uOmAvvppvezO8ToetUpT4/htmlview" target="_blank" rel="noopener">
-      <div class="sheet-logos">
-        <img src="img/logo1.png" alt="AQUA" onerror="this.style.display='none'">
-        <img src="img/logo2.png" alt="VIT" onerror="this.style.display='none'">
-        <span class="fallback-icon">📊</span>
-      </div>
-      <span>Cek Google Sheet</span>
-      <i class="fas fa-arrow-up-right-from-square"></i>
+    <a class="qa-btn qa-sheet" href="https://docs.google.com/spreadsheets/d/1PUt8ki9BXIfZfuwZp3SBa4uOmAvvppvezO8ToetUpT4/htmlview" target="_blank" rel="noopener" aria-label="Cek Google Sheet (tab baru)">
+      <span class="qa-ic"><svg class="sv"><use href="#i-sheet"/></svg></span>
+      <span class="qa-tx"><strong>Cek Google Sheet</strong><small>Data sumber di tab baru</small></span>
     </a>
   </div>
 </header>
 
-<!-- TICKER HUD -->
-<div class="hud-ticker" aria-hidden="true"><div class="hud-ticker-track"><span><i class="fas fa-circle"></i> DEPO PARUNG</span><span>HARGA RITASE AQUA &amp; VIT</span><span>KODE PABRIK · DMS · COUNTER BTB</span><span>DATA REALTIME DARI SERVER</span><span><i class="fas fa-circle"></i> DEPO PARUNG</span><span>HARGA RITASE AQUA &amp; VIT</span><span>KODE PABRIK · DMS · COUNTER BTB</span><span>DATA REALTIME DARI SERVER</span></div></div>
-
-<!-- PENCARIAN GLOBAL -->
-<div class="gsearch" id="gSearch" role="search">
-  <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-  <input id="gsInput" type="search" placeholder="Cari rute, pabrik, atau muatan…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Cari di semua harga ritase">
-  <kbd title="Tekan / untuk mencari">/</kbd>
-  <button class="gs-clear" id="gsClear" type="button" hidden aria-label="Hapus pencarian"><i class="fas fa-xmark"></i></button>
-</div>
-<div class="gs-info" id="gsInfo" hidden aria-live="polite"></div>
-
-<!-- FILTER NAV -->
-<nav class="filter-nav">
-  <button class="filter-btn active" data-filter="all"><i class="fas fa-border-all"></i> Semua</button>
-  <button class="filter-btn" data-filter="aqua"><i class="fas fa-droplet"></i> AQUA</button>
-  <button class="filter-btn" data-filter="vit"><i class="fas fa-circle"></i> VIT</button>
-  <button class="filter-btn" data-filter="sps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7 12 11.5V21.5L3.5 17z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/><path d="M7.75 4.75l8.5 4.5"/></svg> SPS</button>
-  <button class="filter-btn" data-filter="galon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13c1.7-1.2 3.3 1.2 5 0s3.3-1.2 5 0V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M10 2h4v2.2c0 .6.3 1.1.8 1.5C16.2 6.7 17 8 17 9.6V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.6c0-1.6.8-2.9 2.2-3.9.5-.4.8-.9.8-1.5z"/><path d="M7 13c1.7-1.2 3.3 1.2 5 0s3.3-1.2 5 0"/></svg> Galon</button>
-</nav>
-
-<!-- HARGA RITASE — kiri AQUA, kanan VIT (HP: ditumpuk) -->
+<!-- HARGA RITASE — pencarian, filter, kartu kategori -->
 <section class="menu-section" id="ritaseSection">
-  <div class="menu-title"><i class="fas fa-route"></i> Harga Ritase (tap untuk buka)</div>
+  <div class="sec-head">
+    <div class="menu-title"><i class="fas fa-route"></i> Harga Ritase <small>(tap untuk buka)</small></div>
+    <div class="gsearch" id="gSearch" role="search">
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="gsInput" type="search" placeholder="Cari rute, pabrik, atau muatan…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Cari di semua harga ritase">
+      <kbd title="Tekan / untuk mencari">/</kbd>
+      <button class="gs-clear" id="gsClear" type="button" hidden aria-label="Hapus pencarian"><i class="fas fa-xmark"></i></button>
+    </div>
+  </div>
+  <div class="gs-info" id="gsInfo" hidden aria-live="polite"></div>
+  <nav class="filter-nav" aria-label="Filter harga ritase">
+    <button class="filter-btn active" data-filter="all"><i class="fas fa-border-all"></i> Semua</button>
+    <button class="filter-btn" data-filter="aqua"><i class="fas fa-droplet"></i> AQUA</button>
+    <button class="filter-btn" data-filter="vit"><i class="fas fa-circle"></i> VIT</button>
+    <button class="filter-btn" data-filter="sps"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7 12 11.5V21.5L3.5 17z" fill="currentColor" fill-opacity=".22" stroke="none"/><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/><path d="M7.75 4.75l8.5 4.5"/></svg> SPS</button>
+    <button class="filter-btn" data-filter="galon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13c1.7-1.2 3.3 1.2 5 0s3.3-1.2 5 0V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".28" stroke="none"/><path d="M10 2h4v2.2c0 .6.3 1.1.8 1.5C16.2 6.7 17 8 17 9.6V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9.6c0-1.6.8-2.9 2.2-3.9.5-.4.8-.9.8-1.5z"/><path d="M7 13c1.7-1.2 3.3 1.2 5 0s3.3-1.2 5 0"/></svg> Galon</button>
+  </nav>
   <div class="acc-list" id="mainContainer">
     <div class="acc-col" data-col="aqua">
       <div class="acc-item" data-acc="rt-sps-aqua" data-category="aqua sps">
@@ -215,9 +230,18 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
   </div>
 </section>
 
-<!-- DATA LAINNYA — tabel baru dimuat saat dibuka -->
+<!-- RINGKAS BREAKDOWN ONLINE: tanggal aktif + pintasan -->
+<section class="menu-section kas-peek" id="kasPeek" aria-label="Pintasan Breakdown Online">
+  <a class="kp" href="#kas" id="kpLink">
+    <span class="kp-ic" aria-hidden="true"><svg class="sv"><use href="#i-cal"/></svg></span>
+    <span class="kp-tx"><small>Breakdown Online</small><strong id="kpDate">Input uang driver &amp; rekap per tanggal</strong></span>
+    <span class="kp-go">Lihat detail <svg class="sv" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+  </a>
+</section>
+
+<!-- DATA REFERENSI — tabel baru dimuat saat dibuka -->
 <section class="menu-section" id="dataSection">
-  <div class="menu-title"><i class="fas fa-layer-group"></i> Data Lainnya (tap untuk buka)</div>
+  <div class="menu-title"><i class="fas fa-layer-group"></i> Data Referensi <small>(tap untuk buka)</small></div>
   <div class="acc-list" id="accList">
     <div class="acc-col" data-col="dms">
       <div class="acc-item" data-acc="dmsPabrik">
@@ -306,7 +330,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 
 <!-- KAS RITASE HARIAN — input terbuka, rekap per tanggal, riwayat -->
 <section class="menu-section" id="kas" aria-label="BREAKDOWN Online">
-  <div class="menu-title"><i class="fas fa-coins"></i> BREAKDOWN Online</div>
+  <div class="menu-title"><i class="fas fa-coins"></i> Breakdown Online</div>
   <div id="kasApp"><div class="kd-empty">Memuat kas…</div></div>
 </section>
 
@@ -331,11 +355,11 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 
 <!-- DOCK NAVIGASI (HP) -->
 <nav class="dock" id="dock" aria-label="Navigasi cepat">
-  <button class="dk" type="button" data-go="kas"><svg class="sv"><use href="#i-kas"/></svg><span>Kas</span></button>
+  <button class="dk" type="button" data-go="top"><svg class="sv"><use href="#i-home"/></svg><span>Beranda</span></button>
+  <button class="dk" type="button" data-go="ritase"><svg class="sv"><use href="#i-route"/></svg><span>Ritase</span></button>
+  <button class="dk" type="button" data-go="kas"><svg class="sv"><use href="#i-kas"/></svg><span>Breakdown</span></button>
   <button class="dk" type="button" data-go="data"><svg class="sv"><use href="#i-layers"/></svg><span>Data</span></button>
-  <button class="dk dk-main js-install" id="pwaDockBtn" type="button" aria-label="Pasang aplikasi"><span class="dk-orb"><svg class="sv"><use href="#i-install"/></svg></span><span>Pasang</span></button>
   <button class="dk" type="button" data-go="search"><svg class="sv"><use href="#i-search"/></svg><span>Cari</span></button>
-  <button class="dk" type="button" data-go="theme"><svg class="sv"><use href="#i-sun"/></svg><span>Tema</span></button>
 </nav>
 
 <!-- CHAT TOGGLE -->
@@ -550,7 +574,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
   var btn = document.getElementById('themeToggle'), meta = document.getElementById('metaTheme');
   function paint(t) {
     document.documentElement.setAttribute('data-theme', t);
-    if (meta) meta.setAttribute('content', t === 'light' ? '#e8f0fa' : '#030a17');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#ffffff' : '#0b1526');
     if (btn) btn.title = t === 'light' ? 'Ganti ke mode gelap' : 'Ganti ke mode terang';
   }
   paint(document.documentElement.getAttribute('data-theme') || 'dark');
@@ -602,7 +626,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 /* tema: peralihan halus + warna bilah browser mengikuti tema */
 (function () {
   var de = document.documentElement, meta = document.getElementById("metaTheme"), t = null;
-  function sync() { if (meta) meta.setAttribute("content", de.getAttribute("data-theme") === "light" ? "#e2ebf7" : "#030a17"); }
+  function sync() { if (meta) meta.setAttribute("content", de.getAttribute("data-theme") === "light" ? "#ffffff" : "#0b1526"); }
   document.addEventListener("click", function (e) {
     var el = e.target; while (el && el !== document) { if (el.classList && (el.classList.contains("theme-toggle") || el.getAttribute("data-act") === "theme")) { de.classList.add("theme-anim"); clearTimeout(t); t = setTimeout(function () { de.classList.remove("theme-anim"); }, 450); break; } el = el.parentNode; }
   }, true);
@@ -612,11 +636,11 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
 </script>
 <script>
 /* pembaruan otomatis: pantau semua file kode, jangan muat ulang saat kas sedang dikirim / diedit */
-window.PWA_CFG = { watch: ["index.html", "sw.js", "kas.js", "kas.css", "app.js", "app.css"], busy: function () { try { return !!(window.__kasBusy && window.__kasBusy()); } catch (e) { return false; } } };
+window.PWA_CFG = { watch: ["index.html", "sw.js", "kas.js", "kas.css", "v39.css", "app.js", "app.css"], busy: function () { try { return !!(window.__kasBusy && window.__kasBusy()); } catch (e) { return false; } } };
 /* ur.js (defer) menimpa PWA_CFG di atas. Setelah ur.js jalan, gabungkan lagi: pantau SEMUA file kode + jangan muat ulang saat kas sedang dikirim/diedit. */
 document.addEventListener("DOMContentLoaded", function () {
   var c = window.PWA_CFG || {}, ob = c.busy;
-  c.watch = ["index.html", "sw.js", "ur.js", "kas.js", "kas.css", "app.js", "app.css"];
+  c.watch = ["index.html", "sw.js", "ur.js", "kas.js", "kas.css", "v39.css", "app.js", "app.css"];
   c.busy = function () {
     try { if (typeof ob === "function" && ob()) return true; } catch (e) {}
     try { return !!(window.__kasBusy && window.__kasBusy()); } catch (e) { return false; }
@@ -666,6 +690,73 @@ window.addEventListener("pwa-offline-ready", function (e) {
   window.addEventListener("kas:net", function (e) { var d = e.detail || {}; pending = d.pending || 0; if (navigator.onLine === false) off(); else if (back && d.live && !d.pending && !d.flushing) done(); });
   window.addEventListener("ur:data", function (e) { if (back && e.detail && e.detail.kind === "server") done(); });
   if (navigator.onLine === false) off();
+})();
+</script>
+<script>
+/* V39 — navigasi samping (PC), pintasan Breakdown, penanda seksi aktif. ES5, ringan. */
+(function () {
+  var side = document.getElementById("side");
+  function $(id) { return document.getElementById(id); }
+  function go(el) { if (el && el.scrollIntoView) el.scrollIntoView({ block: "start" }); }
+  function setOn(k) {
+    if (!side) return;
+    var a = side.querySelectorAll("a[data-nav]");
+    for (var i = 0; i < a.length; i++) { if (a[i].getAttribute("data-nav") === k) a[i].className = "on"; else a[i].className = ""; }
+  }
+  if (side) {
+    side.addEventListener("click", function (e) {
+      var el = e.target; while (el && el !== side && !(el.getAttribute && el.getAttribute("data-nav"))) el = el.parentNode;
+      if (!el || el === side) return;
+      e.preventDefault();
+      var k = el.getAttribute("data-nav");
+      if (k === "top") window.scrollTo(0, 0);
+      else if (k === "ritase") go($("ritaseSection"));
+      else if (k === "data") go($("dataSection"));
+      else if (k === "kas") go($("kas"));
+      else if (k === "rekap") {
+        go($("kas"));
+        var t = document.querySelector('.kas-tabs [data-tab="rekap"]'); if (t) t.click();
+      }
+      setOn(k);
+    });
+    var sa = $("sideAdmin");
+    if (sa) sa.addEventListener("click", function () { var b = $("adminBtn"); if (b) b.click(); });
+  }
+  var dockEl = $("dock"), ticking = false;
+  function setDock(k) {
+    if (!dockEl) return;
+    var b = dockEl.querySelectorAll(".dk");
+    for (var i = 0; i < b.length; i++) b[i].className = "dk" + (b[i].getAttribute("data-go") === k ? " on" : "");
+  }
+  function spy() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop, line = y + 140, k = "top";
+    var map = [["ritase", "ritaseSection"], ["data", "dataSection"], ["kas", "kas"]];
+    for (var i = 0; i < map.length; i++) { var el = $(map[i][1]); if (el && el.getBoundingClientRect().top + y <= line) k = map[i][0]; }
+    if (side) { var cur = side.querySelector("a.on"); if (!(k === "kas" && cur && cur.getAttribute("data-nav") === "rekap")) setOn(k); }
+    setDock(k);
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(spy); } }, { passive: true });
+  spy();
+  /* pintasan: tampilkan tanggal aktif Breakdown Online */
+  var host = $("kasApp"), pk = $("kpDate");
+  function peek() {
+    var t = $("kasTitle"); if (!pk) return;
+    var v = t ? (t.textContent || "").replace(/^\s+|\s+$/g, "") : "";
+    if (v && pk.textContent !== v) pk.textContent = v;
+  }
+  if (host && window.MutationObserver) {
+    var bound = false;
+    var mo = new MutationObserver(function () {
+      var t = $("kasTitle");
+      if (t && !bound) { bound = true; try { new MutationObserver(peek).observe(t, { childList: true, characterData: true, subtree: true }); } catch (e) {} }
+      peek();
+    });
+    mo.observe(host, { childList: true });
+    peek();
+  }
+  var kl = $("kpLink"); if (kl) kl.addEventListener("click", function (e) { e.preventDefault(); go($("kas")); });
+  var qk = document.querySelector(".qa-kas"); if (qk) qk.addEventListener("click", function (e) { e.preventDefault(); go($("kas")); });
 })();
 </script>
 <script src="ur.js" defer></script>
