@@ -29,3 +29,19 @@ ticker berjalan, peta rute animasi, grid latar, logo AQUA/VIT di tombol Google S
 - File .xlsx dibuat langsung di browser (tanpa pustaka, tetap jalan offline, aman Chrome 109/Windows 7): Kas-Ritase-<tanggal>.xlsx.
 - Isi: judul + periode, tabel No | Tanggal | Nama | No PO | Jumlah (Rp), baris selang-seling, header biru, border, format ribuan, baris beku + filter, TOTAL (rumus SUM), lalu ringkasan Uang diterima / Total diserahkan / Sisa uang / Fisik / Selisih (rumus). Siap cetak A4.
 - File berubah: kas.js, sw.js (VERSION v39-excel-export).
+
+## V40 — "Hari ini", pencarian cepat, polesan
+- Kartu "Hari ini" di puncak: Sisa uang, progres, jumlah baris, lencana Cocok/Kurang/Lebih, hitung mundur kunci (kuning <3 jam, merah <30 mnt). Hanya membaca elemen Breakdown yang sudah ada (tanpa query Firebase baru).
+- Pintasan Breakdown ganda dihapus dari tampilan (banner & tombol biru); tombol Pasang Aplikasi / Google Sheet jadi outline.
+- Dock HP bersembunyi saat menggulir turun, muncul saat naik.
+- Mode terang: latar lebih biru-abu, kartu berbayang tipis.
+- Kerangka memuat (shimmer) untuk angka statistik & kartu Hari ini.
+- Ctrl+K / tombol "Cari cepat" (PC): perintah cepat + pencarian rute. Chip "Terakhir dicari" (disimpan di HP, maks 5).
+- PC: kartu Hari ini + 3 statistik sebaris.
+- Berubah: index.html, v39.css, sw.js (v40-hari-ini). app.js, kas.js, Firebase tidak disentuh.
+- Belum: bintang favorit per rute (tabel dirender app.js), panel detail samping, grafik tren 7 hari.
+
+## V40.1
+- Ikon Unduh file Excel: tabel + panah unduh (hijau Excel), label satu baris.
+- Kartu Harga Ritase: petunjuk "Ketuk untuk buka" (berganti "Ketuk untuk tutup" saat terbuka) + panah di pojok kanan atas, juga di HP.
+- Berubah: kas.js, v39.css, sw.js (v40-1-ketuk).

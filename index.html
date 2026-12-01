@@ -94,6 +94,7 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
     <span class="appbar-sp"></span>
     <div class="conn is-sync" id="connChip" role="status" aria-live="polite"><span class="conn-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="b1" d="M5 19v-3"/><path class="b2" d="M10 19v-6"/><path class="b3" d="M15 19V9"/><path class="b4" d="M20 19V5"/><circle class="of" cx="12" cy="12" r="7.5"/><path class="sl" d="M6.7 6.7l10.6 10.6"/></svg></span><span id="connTxt">Menyambung…</span><small class="conn-sub" id="syncTime"></small></div>
     <div class="datetime-pill" id="datetime"></div>
+    <button class="appbar-btn cmd-btn" id="cmdBtn" type="button" aria-label="Pencarian cepat (Ctrl+K)" title="Pencarian cepat (Ctrl+K)"><svg class="sv"><use href="#i-search"/></svg><span>Cari cepat</span><kbd>Ctrl K</kbd></button>
     <button class="appbar-btn theme-toggle" id="themeToggle" type="button" aria-label="Ganti mode terang / gelap" title="Ganti mode terang / gelap"><svg class="sv ic-sun"><use href="#i-sun"/></svg><svg class="sv ic-moon"><use href="#i-moon"/></svg></button>
     <button class="appbar-btn pwa-bar-btn js-install" id="pwaBarBtn" type="button" aria-label="Pasang aplikasi UangRitase" title="Pasang aplikasi (bisa offline)"><svg class="sv"><use href="#i-install"/></svg><span class="bar-lab">Pasang Aplikasi</span></button>
   </div>
@@ -133,10 +134,21 @@ window.addEventListener('appinstalled',function(){window.__pwaInstalled=true;});
     </div>
   </div>
 
+  <div class="dash-row">
+  <a class="today ld" id="todayCard" href="#kas" aria-label="Buka Breakdown Online hari ini">
+    <span class="td-top"><span class="td-k"><svg class="sv" aria-hidden="true"><use href="#i-cal"/></svg><span id="tdDate">Breakdown Online</span></span><span class="td-badge" id="tdBadge" hidden></span></span>
+    <span class="td-lb">Sisa uang</span>
+    <b class="td-v" id="tdSisa">Rp 0</b>
+    <span class="td-bar" aria-hidden="true"><i id="tdBar"></i></span>
+    <span class="td-info" id="tdInfo">Memuat data…</span>
+    <span class="td-ft"><span class="td-lock" id="tdLockBox"><svg class="sv" aria-hidden="true"><use href="#i-lock"/></svg><span id="tdLockLb">Kunci otomatis</span><b id="tdLock">--:--:--</b></span><span class="td-go">Buka <svg class="sv" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+  </a>
   <div class="stats" aria-label="Ringkasan jumlah rute">
     <div class="stat st-all"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-route"/></svg></span><b id="stTotal">0</b><span class="st-lb">Total rute</span><small class="st-pct" id="stPctAll">AQUA + VIT</small><span class="st-bar st-bar2" aria-hidden="true"><i class="b-aqua" id="sbA"></i><i class="b-vit" id="sbV"></i></span></div>
     <div class="stat st-aqua"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stAqua">0</b><span class="st-lb">Rute AQUA</span><small class="st-pct" id="stPctA"></small><span class="st-bar" aria-hidden="true"><i id="sbA1"></i></span></div>
     <div class="stat st-vit"><span class="st-ic" aria-hidden="true"><svg class="sv"><use href="#i-drop"/></svg></span><b id="stVit">0</b><span class="st-lb">Rute VIT</span><small class="st-pct" id="stPctV"></small><span class="st-bar" aria-hidden="true"><i id="sbV1"></i></span></div>
+  </div>
+
   </div>
 
   <div class="qa">
@@ -700,6 +712,15 @@ window.addEventListener("pwa-offline-ready", function (e) {
   if (navigator.onLine === false) off();
 })();
 </script>
+<!-- PENCARIAN CEPAT (Ctrl+K) -->
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-box" role="dialog" aria-label="Pencarian cepat">
+    <div class="cmdk-in"><svg class="sv" aria-hidden="true"><use href="#i-search"/></svg><input id="cmdkIn" type="text" placeholder="Ketik perintah, atau kata untuk mencari rute…" autocomplete="off" spellcheck="false" aria-label="Pencarian cepat"><kbd>Esc</kbd></div>
+    <ul class="cmdk-list" id="cmdkList" role="listbox"></ul>
+    <div class="cmdk-ft"><span>↑ ↓ pilih</span><span>Enter jalankan</span><span>Esc tutup</span></div>
+  </div>
+</div>
+
 <script>
 /* V39 — navigasi samping (PC), pintasan Breakdown, penanda seksi aktif. ES5, ringan. */
 (function () {
@@ -793,6 +814,156 @@ window.addEventListener("pwa-offline-ready", function (e) {
   }
   var kl = $("kpLink"); if (kl) kl.addEventListener("click", function (e) { e.preventDefault(); go($("kas")); });
   var qk = document.querySelector(".qa-kas"); if (qk) qk.addEventListener("click", function (e) { e.preventDefault(); go($("kas")); });
+})();
+</script>
+<script>
+/* V40 — kartu "Hari ini", pencarian cepat (Ctrl+K), pencarian terakhir, dock pintar. ES5, ringan. */
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function T(id) { var e = $(id); return e ? (e.textContent || "").replace(/^\s+|\s+$/g, "") : ""; }
+  var root = document.documentElement;
+  function lsG(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsS(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ── Kartu Hari ini: cermin dari data Breakdown (tanpa query baru) ── */
+  var card = $("todayCard"), lastSig = "";
+  function setT(id, v) { var e = $(id); if (e && e.textContent !== v) e.textContent = v; }
+  function today() {
+    if (!card) return;
+    var info = T("kdCount"), ready = !!$("ksSisa") && info && info.indexOf("Memuat") === -1;
+    if (T("kasTitle")) setT("tdDate", T("kasDow") ? T("kasDow") + ", " + T("kasTitle") : T("kasTitle"));
+    if (ready) {
+      card.className = card.className.replace(/\s*\bld\b/g, "");
+      setT("tdSisa", T("ksSisa"));
+      var neg = T("ksSisa").charAt(0) === "−";
+      card.className = card.className.replace(/\s*\bis-neg\b/g, "") + (neg ? " is-neg" : "");
+      setT("tdInfo", info + " · " + T("ksTotal") + " diserahkan");
+      var pr = $("ksProg"), tb = $("tdBar"); if (pr && tb) tb.style.width = pr.style.width || "0";
+      var d = $("ksDiff"), b = $("tdBadge");
+      if (d && b) {
+        var k = d.className.indexOf("ok") > -1 ? "ok" : d.className.indexOf("less") > -1 ? "less" : d.className.indexOf("more") > -1 ? "more" : "none";
+        b.hidden = k === "none"; b.className = "td-badge b-" + k; setT("tdBadge", k === "none" ? "" : T("ksTag"));
+      }
+    }
+    /* kunci otomatis */
+    var h = $("lkH"), m = $("lkM"), s = $("lkS"), box = $("tdLockBox");
+    if (box) {
+      var cls = "td-lock";
+      if (h && m && s) {
+        var hh = parseInt(h.textContent, 10) || 0, mm = parseInt(m.textContent, 10) || 0, dn = $("lkD") && !$("lkD").hidden ? (T("lkDn") + "h ") : "";
+        setT("tdLock", dn + h.textContent + ":" + m.textContent + ":" + s.textContent); setT("tdLockLb", "Kunci dalam");
+        if (!dn && hh === 0 && mm < 30) cls += " u-hot"; else if (!dn && hh < 3) cls += " u-warm";
+      } else if (ready) {
+        var host = $("lkHost"), txt = host ? (host.textContent || "") : "";
+        setT("tdLockLb", /Terkunci/.test(txt) ? "Terkunci" : "Kunci"); setT("tdLock", "");
+        cls += /Terkunci/.test(txt) ? " u-lock" : "";
+      }
+      if (box.className !== cls) box.className = cls;
+    }
+  }
+  if (card) { today(); setInterval(function () { if (!document.hidden) today(); }, 1000); setTimeout(function () { card.className = card.className.replace(/\s*\bld\b/g, ""); }, 9000); }
+
+  /* ── Kerangka memuat untuk statistik rute ── */
+  var st = $("stTotal");
+  if (st && !(parseInt(st.textContent, 10) > 0)) {
+    root.className += " ld";
+    var tries = 0, iv = setInterval(function () {
+      tries++;
+      if (parseInt(st.textContent, 10) > 0 || tries > 40) { root.className = root.className.replace(/\s*\bld\b/g, ""); clearInterval(iv); }
+    }, 250);
+  }
+
+  /* ── Pencarian terakhir (chip di bawah kotak cari) ── */
+  var gi = $("gsInput"), gs = $("gSearch");
+  if (gi && gs && gs.parentNode) {
+    var rec = document.createElement("div"); rec.className = "recent"; rec.id = "gRecent"; rec.hidden = true;
+    gs.parentNode.parentNode.insertBefore(rec, gs.parentNode.nextSibling);
+    var list = [];
+    try { list = JSON.parse(lsG("ur_recent") || "[]"); } catch (e) { list = []; }
+    if (!(list instanceof Array)) list = [];
+    var draw = function () {
+      var h = "";
+      for (var i = 0; i < list.length; i++) h += '<button type="button" class="rc" data-q="' + list[i].replace(/"/g, "&quot;").replace(/</g, "&lt;") + '">' + list[i].replace(/</g, "&lt;") + '</button>';
+      rec.innerHTML = list.length ? '<span class="rc-k">Terakhir dicari</span>' + h + '<button type="button" class="rc rc-x" data-clear="1" aria-label="Hapus riwayat pencarian">Hapus</button>' : "";
+      rec.hidden = !list.length;
+    };
+    var save = function () {
+      var v = (gi.value || "").replace(/^\s+|\s+$/g, "");
+      if (v.length < 2 || v.length > 40) return;
+      var n = [v]; for (var i = 0; i < list.length; i++) if (list[i].toLowerCase() !== v.toLowerCase() && n.length < 5) n.push(list[i]);
+      list = n; lsS("ur_recent", JSON.stringify(list)); draw();
+    };
+    gi.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.keyCode === 13) save(); });
+    gi.addEventListener("blur", save);
+    rec.addEventListener("click", function (e) {
+      var b = e.target; while (b && b !== rec && b.tagName !== "BUTTON") b = b.parentNode;
+      if (!b || b === rec) return;
+      if (b.getAttribute("data-clear")) { list = []; lsS("ur_recent", "[]"); draw(); return; }
+      gi.value = b.getAttribute("data-q"); fire(gi); gi.focus();
+    });
+    draw();
+  }
+  function fire(el) { var ev; try { ev = new Event("input", { bubbles: true }); } catch (e) { ev = document.createEvent("Event"); ev.initEvent("input", true, true); } el.dispatchEvent(ev); }
+
+  /* ── Pencarian cepat (Ctrl+K) ── */
+  var box = $("cmdk"), inp = $("cmdkIn"), ul = $("cmdkList"), cmds, shown = [], sel = 0;
+  function go(id) { var e = $(id); if (e && e.scrollIntoView) e.scrollIntoView({ block: "start" }); }
+  function click(sel2) { var e = document.querySelector(sel2); if (e) e.click(); }
+  cmds = [
+    ["Beranda", "Ringkasan & kartu Hari ini", function () { window.scrollTo(0, 0); }],
+    ["Harga Ritase", "Cari rute, pabrik, muatan", function () { go("ritaseSection"); setTimeout(function () { var g = $("gsInput"); if (g) g.focus(); }, 250); }],
+    ["Breakdown Online", "Input uang driver hari ini", function () { go("kas"); }],
+    ["Rekap bulan", "Ringkasan per bulan", function () { go("kas"); click('.kas-tabs [data-tab="rekap"]'); }],
+    ["Riwayat", "Log perubahan Breakdown", function () { go("kas"); click('.kas-tabs [data-tab="log"]'); }],
+    ["Unduh file Excel", "Data Breakdown hari ini (.xlsx)", function () { go("kas"); if ($("ksCopy")) $("ksCopy").click(); }],
+    ["Data Referensi", "DMS, BTB, kode produk", function () { go("dataSection"); }],
+    ["Ganti mode terang / gelap", "Tema tampilan", function () { click("#themeToggle"); }]
+  ];
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function render() {
+    var q = (inp.value || "").replace(/^\s+|\s+$/g, ""), ql = q.toLowerCase(), h = "";
+    shown = [];
+    for (var i = 0; i < cmds.length; i++) if (!ql || (cmds[i][0] + " " + cmds[i][1]).toLowerCase().indexOf(ql) > -1) shown.push(cmds[i]);
+    if (q) shown.push(["Cari “" + q + "” di Harga Ritase", "Terapkan ke kotak pencarian", function () {
+      var g = $("gsInput"); if (!g) return; go("ritaseSection"); g.value = q; fire(g);
+      try { g.dispatchEvent(new Event("blur")); } catch (e) {}
+    }]);
+    if (sel >= shown.length) sel = shown.length - 1; if (sel < 0) sel = 0;
+    for (var k = 0; k < shown.length; k++) h += '<li role="option" data-i="' + k + '" class="' + (k === sel ? "on" : "") + '"><b>' + esc(shown[k][0]) + '</b><small>' + esc(shown[k][1]) + '</small></li>';
+    ul.innerHTML = h;
+  }
+  function openK() { if (!box) return; box.hidden = false; root.className += " cmdk-open"; inp.value = ""; sel = 0; render(); setTimeout(function () { inp.focus(); }, 10); }
+  function closeK() { if (!box || box.hidden) return; box.hidden = true; root.className = root.className.replace(/\s*\bcmdk-open\b/g, ""); }
+  function run(i) { var c = shown[i]; if (!c) return; closeK(); setTimeout(c[2], 30); }
+  if (box) {
+    inp.addEventListener("input", function () { sel = 0; render(); });
+    ul.addEventListener("click", function (e) { var li = e.target; while (li && li !== ul && li.tagName !== "LI") li = li.parentNode; if (li && li !== ul) run(parseInt(li.getAttribute("data-i"), 10)); });
+    box.addEventListener("mousedown", function (e) { if (e.target === box) closeK(); });
+    inp.addEventListener("keydown", function (e) {
+      var k = e.key || e.keyCode;
+      if (k === "ArrowDown" || k === 40) { e.preventDefault(); sel = Math.min(shown.length - 1, sel + 1); render(); }
+      else if (k === "ArrowUp" || k === 38) { e.preventDefault(); sel = Math.max(0, sel - 1); render(); }
+      else if (k === "Enter" || k === 13) { e.preventDefault(); run(sel); }
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === "k") { e.preventDefault(); if (box && !box.hidden) closeK(); else openK(); }
+    else if ((e.key === "Escape" || e.keyCode === 27) && box && !box.hidden) { e.preventDefault(); closeK(); }
+  });
+  var cb = $("cmdBtn"); if (cb) cb.addEventListener("click", openK);
+
+  /* ── Dock pintar: sembunyi saat menggulir turun, muncul saat naik ── */
+  var dock = $("dock"), lastY = window.pageYOffset || 0, tk = false;
+  function dk() {
+    tk = false; var y = window.pageYOffset || document.documentElement.scrollTop || 0, d = y - lastY;
+    if (!dock) return;
+    var hidden = /\bdock-hide\b/.test(dock.className);
+    if (d > 10 && y > 260 && !hidden) dock.className += " dock-hide";
+    else if ((d < -6 || y < 200) && hidden) dock.className = dock.className.replace(/\s*\bdock-hide\b/g, "");
+    if (Math.abs(d) > 6) lastY = y;
+  }
+  window.addEventListener("scroll", function () { if (!tk) { tk = true; (window.requestAnimationFrame || setTimeout)(dk); } }, { passive: true });
 })();
 </script>
 <script src="ur.js" defer></script>
